@@ -1,36 +1,47 @@
+<div align="center">
+
 # Nuvio DirectStream
 
-**Play your own direct media links inside Nuvio.**
+### Your direct links, playing in Nuvio.
 
-Paste a direct link to a movie or episode you own or are allowed to use.
-DirectStream adds it to Nuvio as a clean catalog and streams the original
-file. Nothing is downloaded in full, rehosted, converted, or transcoded.
+Original quality. Honest link status. No rehosting, no conversion.
 
-- **Public install page:** https://paatrickjaane.github.io/nuvio-directstream/
-- **Public manifest (for everyone):** `https://nuvio-directstream.vercel.app/public/manifest.json`
-- **Source code:** https://github.com/paatrickjaane/nuvio-directstream
+[![Install page](https://img.shields.io/badge/Install_page-brown_%26_gold-c9a45c?style=for-the-badge&labelColor=141210)](https://paatrickjaane.github.io/nuvio-directstream/)
+[![Public manifest](https://img.shields.io/badge/Public_manifest-copy_%26_paste-c9a45c?style=for-the-badge&labelColor=141210)](https://nuvio-directstream.vercel.app/public/manifest.json)
+[![License MIT](https://img.shields.io/badge/License-MIT-c9a45c?style=for-the-badge&labelColor=141210)](LICENSE)
 
-![Nuvio DirectStream](docs/screenshot-landing.png)
+![DirectStream library inside Nuvio](docs/screenshot-library.png)
+
+</div>
 
 ---
 
-## Add it to Nuvio (public, for everyone)
+## Add it to Nuvio
 
 Anyone can use the shared public catalog. No account and no token are needed.
 
-1. Open Nuvio.
-2. Go to **Settings → Addons → Add addon**.
-3. Paste this manifest URL:
+| Step | What to do |
+| --- | --- |
+| 1 | Open the [install page](https://paatrickjaane.github.io/nuvio-directstream/) and copy the manifest URL, or tap **Open in Nuvio**. |
+| 2 | In Nuvio, go to **Settings, then Addons, then Add addon**. |
+| 3 | Paste the manifest URL below and save. |
+| 4 | DirectStream catalogs appear in Nuvio. Pick a title and press play. |
 
-   ```text
-   https://nuvio-directstream.vercel.app/public/manifest.json
-   ```
+```text
+https://nuvio-directstream.vercel.app/public/manifest.json
+```
 
-4. Save it. The DirectStream catalogs will appear in Nuvio.
+## At a glance
 
-You can also open the [public install page](https://paatrickjaane.github.io/nuvio-directstream/)
-and tap **Open in Nuvio**, or copy the manifest URL from there.
+| | |
+| --- | --- |
+| **Public catalog** | Shared, read-only, free for everyone. |
+| **Private library** | Your own links, your own token, your own manifest. |
+| **Quality** | The original file, streamed as-is. Nothing transcoded. |
+| **Packs** | ZIP and ZIP64 episode packs stream episode by episode. |
+| **Honesty** | Dead or unsupported links say so. Nothing is faked. |
 
+---
 
 ### What "public" means
 
