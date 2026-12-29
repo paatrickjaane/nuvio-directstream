@@ -212,3 +212,11 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Match the GitHub Pages install page: brown, gold, ivory, serif display. */
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
