@@ -41,6 +41,12 @@ desktop app does not handle `nuvio://` links. Either:
   your clipboard and tries to open Nuvio. No admin rights are needed and it
   changes no Windows settings. If SmartScreen warns, choose
   **More info → Run anyway**, or use the manual steps; or
+- If clicking **Open in Nuvio** does nothing, Windows may not have the
+  `nuvio://` link type registered to the app. Download the
+  [Windows link fix](https://paatrickjaane.github.io/nuvio-directstream/register-nuvio-protocol.reg),
+  double-click it, choose **Yes**, then click **Open in Nuvio** again. It
+  only registers `nuvio://` links to `C:\Program Files\Nuvio\Nuvio.exe`
+  for your Windows user; or
 - Copy the manifest URL above, open **Nuvio Desktop**, go to
   **Settings → Addons → Add addon** (look under Content & Discovery if you
   do not see Addons directly), paste with **Ctrl+V**, and choose

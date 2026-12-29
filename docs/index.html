@@ -105,7 +105,8 @@
       <button class="copy" id="copy-btn" type="button">Copy</button>
     </div>
 
-    <a class="btn primary" href="nuvio://nuvio-directstream.vercel.app/public/manifest.json">Open in Nuvio</a>
+    <a class="btn primary" id="open-nuvio" href="nuvio://nuvio-directstream.vercel.app/public/manifest.json">Open in Nuvio</a>
+    <p class="note" id="open-status" hidden></p>
 
     <ol>
       <li>Open Nuvio and go to <strong>Settings → Addons → Add addon</strong>.</li>
@@ -128,6 +129,19 @@
         file, choose <strong style="color:var(--text)">More info → Run anyway</strong>,
         or use the manual steps below.
       </p>
+      <p>
+        <strong style="color:var(--text)">Button still does nothing?</strong>
+        Windows may not have the <code>nuvio://</code> link type registered to
+        the app. Download this small registry fix, double-click it, choose
+        <strong style="color:var(--text)">Yes</strong>, then click
+        <strong style="color:var(--text)">Open in Nuvio</strong> again.
+        It only registers <code>nuvio://</code> links to
+        <code>C:\Program Files\Nuvio\Nuvio.exe</code> for your Windows user.
+      </p>
+      <div class="row">
+        <a class="btn ghost" href="register-nuvio-protocol.reg" download>Download Windows link fix (.reg)</a>
+        <button class="btn ghost" id="copy-btn-2" type="button">Copy manifest URL</button>
+      </div>
       <ol>
         <li>Click <strong>Copy</strong> next to the manifest URL above.</li>
         <li>Open <strong>Nuvio Desktop</strong> on your PC.</li>
@@ -155,6 +169,27 @@
   </footer>
 </main>
 <script>
+  var manifestUrl = 'https://nuvio-directstream.vercel.app/public/manifest.json';
+  function copyManifest() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(manifestUrl).catch(function () {});
+    }
+  }
+  var openBtn = document.getElementById('open-nuvio');
+  var openStatus = document.getElementById('open-status');
+  openBtn.addEventListener('click', function () {
+    copyManifest();
+    openStatus.hidden = false;
+    openStatus.textContent = 'Trying to open Nuvio\u2026 if your browser asks, allow it to open Nuvio. ' +
+      'The manifest URL is also copied, so you can paste it in Nuvio under Settings \u2192 Addons \u2192 Add addon. ' +
+      'If nothing opens on Windows, use the Windows link fix below, then click Open in Nuvio again.';
+  });
+  var btn2 = document.getElementById('copy-btn-2');
+  if (btn2) btn2.addEventListener('click', function () {
+    copyManifest();
+    btn2.textContent = 'Copied';
+    setTimeout(function () { btn2.textContent = 'Copy manifest URL'; }, 2000);
+  });
   var btn = document.getElementById('copy-btn');
   var url = document.getElementById('manifest-url').textContent.trim();
   btn.addEventListener('click', function () {
