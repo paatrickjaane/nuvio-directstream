@@ -9,7 +9,8 @@ import { CATALOG_ID, PAGE_SIZE } from "@/lib/constants";
 import { hashToken, safeEqualHex } from "@/lib/token";
 import { headersAad, decryptHeaders } from "@/lib/crypto/headers";
 import type { Repository } from "@/lib/repository/interface";
-import type { LinkRow } from "@/lib/types";
+import type { LinkRow, ProfileSettings } from "@/lib/types";
+import { filterLinks, linkPassesFilters } from "@/lib/profile-filters";
 import { parseLinkId } from "@/lib/links";
 import { findTmdbMovieMetadata } from "@/lib/tmdb";
 // Original-source only: no external transcoding provider is called.
@@ -61,14 +62,14 @@ function decodeSegment(segment: string): string | null {
 async function authenticate(
   token: string | null,
   repository: Repository | null,
-): Promise<{ id: string; tokenHash: string; publicShared: boolean } | null> {
+): Promise<{ id: string; tokenHash: string; publicShared: boolean; settings?: ProfileSettings } | null> {
   if (!repository) throw new DatabaseNotConfiguredError();
   if (!token || token.length === 0 || token.length > 256) return null;
 
   if (token.startsWith("p_")) {
     const profile = await repository.findProfileById(token);
     if (!profile) return null;
-    return { id: profile.libraryId, tokenHash: "", publicShared: false };
+    return { id: profile.libraryId, tokenHash: "", publicShared: false, settings: profile.settings };
   }
 
   const digest = hashToken(token);
@@ -200,16 +201,16 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
       const skip = parseSkip(parts);
       if (skip === null) return addonNotFound();
 
-      const { links } = await repository!.listLinks(library.id, {
+      const { links: unfilteredLinks } = await repository!.listLinks(library.id, {
         limit: PAGE_SIZE,
         offset: skip,
       });
-      return addonJson(buildCatalog(links, origin));
+      return addonJson(buildCatalog(filterLinks(unfilteredLinks, library.settings), origin));
     }
 
     if (parts[0] === "catalog" && parts[1] === "series" && parts[2] === `${DIRECTSTREAM_ZIP_CATALOG_ID}.json`) {
-      const { links } = await repository!.listLinks(library.id, { limit: 100, offset: 0, sort: "oldest" });
-      return addonJson(await buildZipSeriesCatalog(links, origin));
+      const { links: unfilteredLinks } = await repository!.listLinks(library.id, { limit: 100, offset: 0, sort: "oldest" });
+      return addonJson(await buildZipSeriesCatalog(filterLinks(unfilteredLinks, library.settings), origin));
     }
 
     if (parts[0] === "catalog" && parts[1] === "series") {
@@ -218,12 +219,12 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
       if (skip > 0) return addonJson({ metas: [] });
 
       // A single playlist needs all saved sources, then pagination applies to episodes inside it.
-      const { links } = await repository!.listLinks(library.id, {
+      const { links: unfilteredLinks } = await repository!.listLinks(library.id, {
         limit: 100,
         offset: 0,
         sort: "oldest",
       });
-      return addonJson(buildSeriesPlaylistCatalog(links, origin));
+      return addonJson(buildSeriesPlaylistCatalog(filterLinks(unfilteredLinks, library.settings), origin));
     }
 
     if (parts[0] === "meta" && parts[1] === "movie" && parts.length === 3) {
@@ -250,12 +251,12 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
       parts.length === 3 &&
       parts[2] === `${DIRECTSTREAM_PLAYLIST_ID}.json`
     ) {
-      const { links } = await repository!.listLinks(library.id, {
+      const { links: unfilteredLinks } = await repository!.listLinks(library.id, {
         limit: 100,
         offset: 0,
         sort: "oldest",
       });
-      return addonJson(buildSeriesPlaylistMeta(links, origin));
+      return addonJson(buildSeriesPlaylistMeta(filterLinks(unfilteredLinks, library.settings), origin));
     }
 
     if (
@@ -335,12 +336,12 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
       // DirectStream Playlist exposes each saved link as an ordered series episode.
       const playlistEpisode = targetType === "series" ? parsePlaylistEpisode(requestedId) : null;
       if (playlistEpisode !== null) {
-        const { links } = await repository!.listLinks(library.id, {
+        const { links: unfilteredLinks } = await repository!.listLinks(library.id, {
           limit: 100,
           offset: 0,
           sort: "oldest",
         });
-        const playlistLinks = links.filter((link) => isZipLink(link) || playbackModeOf(link) !== "inspect_only");
+        const playlistLinks = filterLinks(unfilteredLinks, library.settings).filter((link) => isZipLink(link) || playbackModeOf(link) !== "inspect_only");
         const savedLink = playlistLinks[playlistEpisode - 1];
         if (!savedLink) return addonNotFound();
 
@@ -360,7 +361,7 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
         targetType,
         requestedId,
       );
-      const renderedStreams: AddonStream[] = titleStreams.flatMap((link) =>
+      const renderedStreams: AddonStream[] = filterLinks(titleStreams, library.settings).flatMap((link) =>
         buildStream(link, {
           origin,
           token: token as string,
