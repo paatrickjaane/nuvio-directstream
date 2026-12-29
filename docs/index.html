@@ -77,12 +77,6 @@
   ol { color: var(--muted); line-height: 1.7; padding-left: 22px; margin: 18px 0 4px; }
   ol strong { color: var(--text); }
   .note { font-size: 13px; margin-top: 18px; }
-  .windows {
-    margin-top: 22px; border: 1px solid var(--border); border-radius: 16px;
-    padding: 18px; background: rgba(255,255,255,.02);
-  }
-  .windows h2 { font-size: 18px; margin: 0 0 8px; }
-  .windows ol { margin-top: 10px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; line-height: 1.7; }
   footer a { color: var(--accent); }
   @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
@@ -113,39 +107,7 @@
       <li>Paste the manifest URL above and save.</li>
       <li>The DirectStream catalogs appear in Nuvio. Pick a title and play.</li>
     </ol>
-
-    <div class="windows">
-      <h2>Windows (Nuvio Desktop)</h2>
-      <p>
-        On Windows the <strong style="color:var(--text)">Open in Nuvio</strong> button above
-        may do nothing if your browser or the desktop app does not handle
-        <code>nuvio://</code> links. Use one of these instead:
-      </p>
-      <p>
-        <strong style="color:var(--text)">Button still does nothing?</strong>
-        Windows may not have the <code>nuvio://</code> link type registered to
-        the app. Download this small registry fix, double-click it, choose
-        <strong style="color:var(--text)">Yes</strong>, then click
-        <strong style="color:var(--text)">Open in Nuvio</strong> again.
-        It only registers <code>nuvio://</code> links to
-        <code>C:\Program Files\Nuvio\Nuvio.exe</code> for your Windows user.
-      </p>
-      <div class="row">
-        <a class="btn ghost" href="register-nuvio-protocol.reg" download>Download Windows link fix (.reg)</a>
-        <button class="btn ghost" id="copy-btn-2" type="button">Copy manifest URL</button>
-      </div>
-      <ol>
-        <li>Click <strong>Copy</strong> next to the manifest URL above.</li>
-        <li>Open <strong>Nuvio Desktop</strong> on your PC.</li>
-        <li>Go to <strong>Settings → Addons → Add addon</strong> (look under
-          Content &amp; Discovery if you do not see Addons directly).</li>
-        <li>Paste the manifest URL with <strong>Ctrl+V</strong> and choose
-          <strong>Install Addon</strong>.</li>
-        <li>If the catalogs do not appear, close and reopen Nuvio Desktop.</li>
-      </ol>
-    </div>
-
-    <p class="note">
+<p class="note">
       Want to add your <em>own</em> links instead? Create a private library —
       you get your own private manifest URL that only you should use.
     </p>
@@ -173,14 +135,7 @@
     copyManifest();
     openStatus.hidden = false;
     openStatus.textContent = 'Trying to open Nuvio\u2026 if your browser asks, allow it to open Nuvio. ' +
-      'The manifest URL is also copied, so you can paste it in Nuvio under Settings \u2192 Addons \u2192 Add addon. ' +
-      'If nothing opens on Windows, use the Windows link fix below, then click Open in Nuvio again.';
-  });
-  var btn2 = document.getElementById('copy-btn-2');
-  if (btn2) btn2.addEventListener('click', function () {
-    copyManifest();
-    btn2.textContent = 'Copied';
-    setTimeout(function () { btn2.textContent = 'Copy manifest URL'; }, 2000);
+      'The manifest URL is also copied, so you can paste it in Nuvio under Settings \u2192 Addons \u2192 Add addon. ';
   });
   var btn = document.getElementById('copy-btn');
   var url = document.getElementById('manifest-url').textContent.trim();

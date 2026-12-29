@@ -31,22 +31,6 @@ Anyone can use the shared public catalog. No account and no token are needed.
 You can also open the [public install page](https://paatrickjaane.github.io/nuvio-directstream/)
 and tap **Open in Nuvio**, or copy the manifest URL from there.
 
-### Windows (Nuvio Desktop)
-
-On Windows, the **Open in Nuvio** button may do nothing if the browser or
-desktop app does not handle `nuvio://` links. Either:
-
-- If clicking **Open in Nuvio** does nothing, Windows may not have the
-  `nuvio://` link type registered to the app. Download the
-  [Windows link fix](https://paatrickjaane.github.io/nuvio-directstream/register-nuvio-protocol.reg),
-  double-click it, choose **Yes**, then click **Open in Nuvio** again. It
-  only registers `nuvio://` links to `C:\Program Files\Nuvio\Nuvio.exe`
-  for your Windows user; or
-- Copy the manifest URL above, open **Nuvio Desktop**, go to
-  **Settings → Addons → Add addon** (look under Content & Discovery if you
-  do not see Addons directly), paste with **Ctrl+V**, and choose
-  **Install Addon**. Close and reopen Nuvio Desktop if the catalogs do not
-  appear.
 
 ### What "public" means
 
