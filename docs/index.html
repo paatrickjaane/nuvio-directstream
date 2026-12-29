@@ -77,6 +77,12 @@
   ol { color: var(--muted); line-height: 1.7; padding-left: 22px; margin: 18px 0 4px; }
   ol strong { color: var(--text); }
   .note { font-size: 13px; margin-top: 18px; }
+  .windows {
+    margin-top: 22px; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; background: rgba(255,255,255,.02);
+  }
+  .windows h2 { font-size: 18px; margin: 0 0 8px; }
+  .windows ol { margin-top: 10px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; line-height: 1.7; }
   footer a { color: var(--accent); }
   @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
@@ -106,6 +112,32 @@
       <li>Paste the manifest URL above and save.</li>
       <li>The DirectStream catalogs appear in Nuvio. Pick a title and play.</li>
     </ol>
+
+    <div class="windows">
+      <h2>Windows (Nuvio Desktop)</h2>
+      <p>
+        On Windows the <strong style="color:var(--text)">Open in Nuvio</strong> button above
+        may do nothing if your browser or the desktop app does not handle
+        <code>nuvio://</code> links. Use one of these instead:
+      </p>
+      <a class="btn primary" href="install-windows.bat" download>Download Windows installer helper (.bat)</a>
+      <p class="note">
+        Double-click the downloaded file. It copies the manifest URL to your
+        clipboard and tries to open Nuvio. No admin rights needed, and it
+        changes no Windows settings. If Windows SmartScreen warns about the
+        file, choose <strong style="color:var(--text)">More info → Run anyway</strong>,
+        or use the manual steps below.
+      </p>
+      <ol>
+        <li>Click <strong>Copy</strong> next to the manifest URL above.</li>
+        <li>Open <strong>Nuvio Desktop</strong> on your PC.</li>
+        <li>Go to <strong>Settings → Addons → Add addon</strong> (look under
+          Content &amp; Discovery if you do not see Addons directly).</li>
+        <li>Paste the manifest URL with <strong>Ctrl+V</strong> and choose
+          <strong>Install Addon</strong>.</li>
+        <li>If the catalogs do not appear, close and reopen Nuvio Desktop.</li>
+      </ol>
+    </div>
 
     <p class="note">
       Want to add your <em>own</em> links instead? Create a private library —
