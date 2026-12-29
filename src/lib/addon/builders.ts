@@ -46,7 +46,7 @@ export function backgroundUrl(origin: string): string {
 }
 
 export function logoUrl(origin: string): string {
-  return brand(origin, "/brand/logo.png");
+  return brand(origin, "/brand/logo.svg");
 }
 
 export function buildManifest(origin: string, hiddenCatalogs: string[] = []) {
