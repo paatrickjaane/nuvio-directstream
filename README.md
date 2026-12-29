@@ -199,7 +199,7 @@ npm run build
 This is a standard Next.js app and needs a Node.js server plus Postgres —
 for example Vercel, or your own server behind a TLS reverse proxy.
 GitHub Pages cannot run the backend; in this repo it only publishes the
-static install page in [`pages/`](pages/).
+static install page, [`docs/index.html`](docs/index.html).
 
 Full steps, platform limits, backup, and token rotation are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
@@ -212,7 +212,7 @@ src/components/   Dashboard and configure UI
 src/lib/          Addon logic, inspection, SSRF guard, ZIP streaming, TMDB
 migrations/       Postgres migrations
 tests/            Vitest test suite
-pages/            Static GitHub Pages install page
+docs/index.html   Static GitHub Pages install page
 docs/             Protocol notes, deployment, troubleshooting
 ```
 

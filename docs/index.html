@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvio DirectStream — Add to Nuvio</title>
+<meta name="description" content="Add the public Nuvio DirectStream addon to Nuvio. One shared read-only manifest URL for everyone — no account, no token.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070b14;
+    --card: #0d1526;
+    --border: rgba(255,255,255,.09);
+    --text: #eef3fb;
+    --muted: #9fb0c7;
+    --accent: #38bdf8;
+    --accent-ink: #04121f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(60rem 30rem at 80% -10%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(50rem 26rem at -10% 110%, rgba(244,114,182,.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: clamp(24px, 6vw, 40px);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,.35);
+    background: rgba(56,189,248,.08);
+    border-radius: 999px; padding: 6px 12px;
+  }
+  h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.08; margin: 18px 0 10px; letter-spacing: -.02em; }
+  h1 .grad {
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  p { color: var(--muted); line-height: 1.65; margin: 0 0 14px; }
+  .manifest {
+    display: flex; gap: 8px; align-items: stretch; margin: 22px 0 12px;
+  }
+  .manifest code {
+    flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px; color: var(--text);
+    background: rgba(0,0,0,.35); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+  }
+  button, .btn {
+    font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+    border-radius: 12px; padding: 14px 18px; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .copy { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); }
+  .copy:hover { background: rgba(255,255,255,.1); }
+  .primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); width: 100%; font-size: 16px; }
+  .primary:hover { filter: brightness(1.08); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .ghost:hover { background: rgba(255,255,255,.05); }
+  ol { color: var(--muted); line-height: 1.7; padding-left: 22px; margin: 18px 0 4px; }
+  ol strong { color: var(--text); }
+  .note { font-size: 13px; margin-top: 18px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; line-height: 1.7; }
+  footer a { color: var(--accent); }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <span class="badge">Public addon · no account · no token</span>
+    <h1>Your direct links,<br><span class="grad">playing in Nuvio.</span></h1>
+    <p>
+      Nuvio DirectStream streams authorized direct media links in Nuvio —
+      original quality, honest link status, and no rehosting or conversion.
+      The shared public catalog below is <strong style="color:var(--text)">read-only</strong>
+      and works for everyone.
+    </p>
+
+    <div class="manifest">
+      <code id="manifest-url">https://nuvio-directstream.vercel.app/public/manifest.json</code>
+      <button class="copy" id="copy-btn" type="button">Copy</button>
+    </div>
+
+    <a class="btn primary" href="nuvio://nuvio-directstream.vercel.app/public/manifest.json">Open in Nuvio</a>
+
+    <ol>
+      <li>Open Nuvio and go to <strong>Settings → Addons → Add addon</strong>.</li>
+      <li>Paste the manifest URL above and save.</li>
+      <li>The DirectStream catalogs appear in Nuvio. Pick a title and play.</li>
+    </ol>
+
+    <p class="note">
+      Want to add your <em>own</em> links instead? Create a private library —
+      you get your own private manifest URL that only you should use.
+    </p>
+    <div class="row">
+      <a class="btn ghost" href="https://nuvio-directstream.vercel.app/configure">Create a private library</a>
+      <a class="btn ghost" href="https://github.com/paatrickjaane/nuvio-directstream">View source on GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    Only add media you own or are authorized to access.<br>
+    Open source (MIT) · Not affiliated with Nuvio or Stremio.
+  </footer>
+</main>
+<script>
+  var btn = document.getElementById('copy-btn');
+  var url = document.getElementById('manifest-url').textContent.trim();
+  btn.addEventListener('click', function () {
+    function done() {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* user can copy manually */ }
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
