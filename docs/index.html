@@ -6,233 +6,179 @@
 <title>Nuvio DirectStream — Add to Nuvio</title>
 <meta name="description" content="Add the public Nuvio DirectStream addon to Nuvio. One shared read-only manifest URL for everyone — no account, no token.">
 <style>
-  :root{
-    color-scheme:dark;
-    --ink:#0b0e17;
-    --ink-2:#11172a;
-    --paper:#f2ead8;
-    --paper-dim:#c9bfa8;
-    --amber:#ffb224;
-    --amber-ink:#241300;
-    --teal:#2dd4bf;
-    --line:rgba(242,234,216,.14);
-    --muted:#9aa3b8;
+/* Hallmark · genre: modern-minimal · job: install addon · signature: one quiet panel, manifest first · critique: clean over decoration */
+:root{
+  --bg:#fafafa;
+  --surface:#ffffff;
+  --ink:#111318;
+  --muted:#5b6270;
+  --faint:#8a91a0;
+  --line:#e6e8ec;
+  --accent:#1d4ed8;
+  --accent-hover:#1e40af;
+  --accent-ink:#ffffff;
+  --code-bg:#111318;
+  --code-ink:#e8ecf4;
+  --ok:#15803d;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{
+  margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);
+  font-family:var(--font);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;
+}
+main{
+  flex:1;width:100%;max-width:680px;margin:0 auto;
+  padding:56px 24px 40px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;margin-bottom:40px;
+  font-weight:650;font-size:15px;letter-spacing:-.01em;
+}
+.brand .mark{
+  width:30px;height:30px;border-radius:8px;background:var(--ink);
+  display:grid;place-items:center;flex:none;
+}
+.brand .mark span{
+  width:0;height:0;border-left:9px solid var(--surface);
+  border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;
+  margin-left:2px;
+}
+.brand .tag{color:var(--faint);font-weight:500}
+h1{
+  margin:0 0 14px;font-size:clamp(34px,6vw,48px);line-height:1.08;
+  letter-spacing:-.03em;font-weight:720;overflow-wrap:break-word;min-width:0;
+}
+.lede{margin:0 0 36px;color:var(--muted);font-size:17px;line-height:1.65;max-width:36em}
+.lede strong{color:var(--ink);font-weight:620}
+.panel{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;
+  box-shadow:0 1px 2px rgba(17,19,24,.04),0 12px 32px rgba(17,19,24,.05);
+}
+.panel h2{margin:0 0 4px;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.panel .sub{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.55}
+.manifest{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.manifest code{
+  flex:1;min-width:0;overflow-x:auto;white-space:nowrap;
+  font-family:var(--mono);font-size:13px;
+  background:var(--code-bg);color:var(--code-ink);
+  border-radius:10px;padding:13px 14px;
+}
+button,.btn{
+  font:inherit;font-weight:600;cursor:pointer;text-decoration:none;
+  border-radius:10px;padding:13px 18px;text-align:center;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease;
+}
+button:active,.btn:active{transform:scale(.97)}
+.copy{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.copy.done{color:var(--ok);border-color:var(--ok)}
+.primary{
+  width:100%;background:var(--accent);color:var(--accent-ink);
+  border:1px solid var(--accent);font-size:16px;padding:15px;
+}
+.status{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.divider{border-top:1px solid var(--line);margin:22px 0 18px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);line-height:1.55;font-size:15px}
+.steps .n{
+  flex:none;width:22px;height:22px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink);
+  font-size:12.5px;font-weight:650;display:grid;place-items:center;margin-top:1px;
+}
+.steps b{color:var(--ink);font-weight:620}
+.links{
+  display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;
+}
+.links a{
+  color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;
+  border-bottom:1.5px solid var(--line);padding-bottom:2px;
+  transition:border-color 160ms ease,color 160ms ease;
+}
+.links a span{color:var(--muted);font-weight:500}
+footer{
+  max-width:680px;width:100%;margin:0 auto;padding:0 24px 32px;
+  color:var(--faint);font-size:13px;line-height:1.7;
+}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .copy:hover{border-color:var(--faint)}
+  .primary:hover{background:var(--accent-hover)}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise 450ms var(--ease-out) both}
+  .rise-1{animation-delay:0ms}
+  .rise-2{animation-delay:50ms}
+  .rise-3{animation-delay:100ms}
+  .rise-4{animation-delay:150ms}
+  @keyframes rise{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    min-height:100dvh;
-    background:var(--ink);
-    color:var(--paper);
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
-    overflow-x:hidden;
-  }
-  /* film perforations down both edges */
-  body::before,body::after{
-    content:"";position:fixed;top:0;bottom:0;width:34px;z-index:0;
-    background:
-      radial-gradient(circle at 50% 50%, rgba(242,234,216,.16) 6px, transparent 7px);
-    background-size:34px 52px;background-repeat:repeat-y;
-    border-left:1px solid var(--line);border-right:1px solid var(--line);
-    opacity:.55;pointer-events:none;
-  }
-  body::before{left:0}
-  body::after{right:0}
-  .wrap{
-    position:relative;z-index:1;
-    max-width:1120px;margin:0 auto;
-    padding:28px 64px 40px;
-  }
-  header{
-    display:flex;justify-content:space-between;align-items:center;gap:16px;
-    padding-bottom:18px;border-bottom:1px solid var(--line);
-  }
-  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
-  .brand .mark{
-    width:38px;height:38px;border-radius:10px;background:var(--amber);
-    display:grid;place-items:center;flex:none;
-  }
-  .brand .mark svg{display:block}
-  .brand small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;letter-spacing:0}
-  .free{
-    font-size:13px;color:var(--teal);border:1px solid rgba(45,212,191,.4);
-    padding:7px 12px;border-radius:999px;white-space:nowrap;
-  }
-  .hero{
-    display:grid;grid-template-columns:1.15fr .85fr;gap:44px;
-    align-items:center;padding:52px 0 40px;
-  }
-  h1{
-    margin:0 0 18px;
-    font-size:clamp(44px,6.4vw,76px);
-    line-height:.98;letter-spacing:-.025em;font-weight:800;
-  }
-  h1 .amber{color:var(--amber)}
-  .lede{color:var(--paper-dim);font-size:18px;line-height:1.65;margin:0 0 26px;max-width:34em}
-  .lede strong{color:var(--paper)}
-  .points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .points li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);line-height:1.55}
-  .points li b{color:var(--paper);font-weight:600}
-  .points .dot{
-    flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;
-    border:1px solid rgba(255,178,36,.55);color:var(--amber);
-    display:grid;place-items:center;font-size:12px;font-weight:700;
-  }
-  /* ticket stub install panel */
-  .ticket{
-    background:var(--paper);color:#17130a;border-radius:18px;
-    padding:28px 28px 24px;position:relative;
-    box-shadow:0 30px 70px rgba(0,0,0,.5);
-    transform:rotate(.6deg);
-  }
-  .ticket::before,.ticket::after{
-    content:"";position:absolute;width:26px;height:26px;border-radius:50%;
-    background:var(--ink);top:118px;
-  }
-  .ticket::before{left:-13px}
-  .ticket::after{right:-13px}
-  .ticket h2{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
-  .ticket .sub{margin:0 0 18px;color:#5c5340;font-size:14.5px;line-height:1.55}
-  .manifest{
-    display:flex;gap:8px;align-items:stretch;margin-bottom:12px;
-  }
-  .manifest code{
-    flex:1;min-width:0;overflow-x:auto;white-space:nowrap;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:12.5px;background:#17130a;color:#ffd97a;
-    border-radius:10px;padding:13px 12px;
-  }
-  button,.btn{
-    font:inherit;font-weight:700;cursor:pointer;text-decoration:none;
-    border-radius:10px;padding:13px 16px;text-align:center;
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  }
-  .copy{background:transparent;color:#17130a;border:1.5px solid #17130a}
-  .copy:hover{background:rgba(23,19,10,.06)}
-  .play{
-    width:100%;background:#17130a;color:var(--paper);border:1.5px solid #17130a;
-    font-size:17px;padding:16px;
-  }
-  .play:hover{background:#26200f}
-  .play .tri{
-    width:0;height:0;border-left:12px solid var(--amber);
-    border-top:7px solid transparent;border-bottom:7px solid transparent;
-  }
-  .status{font-size:13.5px;color:#5c5340;line-height:1.6;margin:12px 0 0}
-  .stub-line{border-top:2px dashed rgba(23,19,10,.25);margin:22px -28px 18px}
-  .steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:10px}
-  .steps li{
-    counter-increment:step;display:flex;gap:12px;align-items:flex-start;
-    color:#453d2c;line-height:1.55;font-size:15px;
-  }
-  .steps li::before{
-    content:counter(step);flex:none;width:24px;height:24px;border-radius:50%;
-    background:var(--amber);color:var(--amber-ink);font-weight:800;font-size:13px;
-    display:grid;place-items:center;margin-top:1px;
-  }
-  .steps b{color:#17130a}
-  .below{
-    display:grid;grid-template-columns:1fr 1fr;gap:16px;
-    border-top:1px solid var(--line);padding-top:28px;
-  }
-  .below a.card{
-    display:block;text-decoration:none;color:var(--paper);
-    background:var(--ink-2);border:1px solid var(--line);border-radius:16px;
-    padding:22px;transition:border-color .15s ease,transform .15s ease;
-  }
-  .below a.card:hover{border-color:rgba(255,178,36,.5);transform:translateY(-2px)}
-  .below h3{margin:0 0 8px;font-size:18px}
-  .below p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
-  .below .go{color:var(--amber);font-weight:700;margin-top:14px;display:inline-block}
-  footer{
-    text-align:center;color:var(--muted);font-size:13px;line-height:1.8;
-    padding-top:30px;
-  }
-  a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-  @media (max-width:860px){
-    .wrap{padding:22px 52px 36px}
-    .hero{grid-template-columns:1fr;gap:34px;padding:36px 0 32px}
-    .ticket{transform:none}
-    .below{grid-template-columns:1fr}
-    .free{display:none}
-  }
-  @media (max-width:520px){
-    body::before,body::after{width:20px;background-size:20px 44px}
-    .wrap{padding:18px 34px 32px}
-    .manifest{flex-direction:column}
-    .manifest code{white-space:normal;word-break:break-all}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .below a.card{transition:none}
-  }
+}
+@media (prefers-reduced-motion:reduce){
+  button,.btn,.links a{transition:none}
+  button:active,.btn:active{transform:none}
+}
+@media (max-width:560px){
+  main{padding:36px 20px 32px;justify-content:flex-start}
+  .brand{margin-bottom:32px}
+  .panel{padding:20px}
+  .manifest{flex-direction:column}
+  .manifest code{white-space:normal;word-break:break-all}
+  .links{flex-direction:column;gap:14px}
+  footer{padding:0 20px 28px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1.5v15l13-7.5z" fill="#241300"/></svg>
-      </span>
-      <span>Nuvio DirectStream<small>Public addon for Nuvio</small></span>
-    </div>
-    <span class="free">No account · No token · Read-only</span>
-  </header>
+<main>
+  <div class="brand rise rise-1">
+    <span class="mark" aria-hidden="true"><span></span></span>
+    Nuvio DirectStream <span class="tag">public addon</span>
+  </div>
 
-  <section class="hero">
-    <div>
-      <h1>Your links.<br>Your screen.<br><span class="amber">Press play.</span></h1>
-      <p class="lede">
-        DirectStream plays authorized direct media links inside Nuvio —
-        <strong>original quality</strong>, honest link status, and
-        <strong>no rehosting, no conversion</strong>. The shared public
-        catalog works for everyone, right now.
-      </p>
-      <ul class="points">
-        <li><span class="dot">✓</span><span><b>One URL for everyone</b> — the same public manifest, nothing to sign up for.</span></li>
-        <li><span class="dot">✓</span><span><b>Read-only by design</b> — nobody can change the public catalog.</span></li>
-        <li><span class="dot">✓</span><span><b>Your own library stays private</b> — create one and only you hold its link.</span></li>
-      </ul>
-    </div>
+  <h1 class="rise rise-2">Your direct links, playing in Nuvio.</h1>
+  <p class="lede rise rise-2">
+    Original quality, honest link status, no rehosting or conversion.
+    The shared public catalog is <strong>read-only</strong> and works for
+    everyone. No account, no token.
+  </p>
 
-    <div class="ticket">
-      <h2>Add it to Nuvio</h2>
-      <p class="sub">Copy the manifest URL, or open it straight in the app.</p>
-      <div class="manifest">
-        <code id="manifest-url">https://nuvio-directstream.vercel.app/public/manifest.json</code>
-        <button class="copy" id="copy-btn" type="button">Copy</button>
-      </div>
-      <a class="btn play" id="open-nuvio" href="nuvio://nuvio-directstream.vercel.app/public/manifest.json">
-        <span class="tri" aria-hidden="true"></span> Open in Nuvio
-      </a>
-      <p class="status" id="open-status" hidden></p>
-      <div class="stub-line" aria-hidden="true"></div>
-      <ol class="steps">
-        <li><span>Open Nuvio, go to <b>Settings → Addons → Add addon</b>.</span></li>
-        <li><span>Paste the manifest URL and save.</span></li>
-        <li><span>DirectStream catalogs appear. Pick a title and play.</span></li>
-      </ol>
+  <section class="panel rise rise-3" aria-label="Install">
+    <h2>Add it to Nuvio</h2>
+    <p class="sub">Copy the manifest URL, or open it straight in the app.</p>
+    <div class="manifest">
+      <code id="manifest-url">https://nuvio-directstream.vercel.app/public/manifest.json</code>
+      <button class="copy" id="copy-btn" type="button">Copy</button>
     </div>
+    <a class="btn primary" id="open-nuvio" href="nuvio://nuvio-directstream.vercel.app/public/manifest.json">Open in Nuvio</a>
+    <p class="status" id="open-status" hidden></p>
+    <div class="divider" aria-hidden="true"></div>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Open Nuvio and go to <b>Settings, then Addons, then Add addon</b>.</span></li>
+      <li><span class="n">2</span><span>Paste the manifest URL and save.</span></li>
+      <li><span class="n">3</span><span>DirectStream catalogs appear. Pick a title and play.</span></li>
+    </ol>
   </section>
 
-  <section class="below">
-    <a class="card" href="https://nuvio-directstream.vercel.app/configure">
-      <h3>Add your own links</h3>
-      <p>Create a private library and get your own manifest URL that only you should use.</p>
-      <span class="go">Create a private library</span>
-    </a>
-    <a class="card" href="https://github.com/paatrickjaane/nuvio-directstream">
-      <h3>Open source</h3>
-      <p>Read the code, run your own copy, or contribute. MIT licensed.</p>
-      <span class="go">View source on GitHub</span>
-    </a>
-  </section>
-
-  <footer>
-    Only add media you own or are authorized to access.<br>
-    Open source (MIT) · Not affiliated with Nuvio or Stremio.
-  </footer>
-</div>
+  <nav class="links rise rise-4" aria-label="More">
+    <a href="https://nuvio-directstream.vercel.app/configure">Create a private library <span>for your own links</span></a>
+    <a href="https://github.com/paatrickjaane/nuvio-directstream">View source <span>on GitHub</span></a>
+  </nav>
+</main>
+<footer>
+  Only add media you own or are authorized to access.
+  Open source under MIT. Not affiliated with Nuvio or Stremio.
+</footer>
 <script>
   var manifestUrl = 'https://nuvio-directstream.vercel.app/public/manifest.json';
   var copyBtn = document.getElementById('copy-btn');
@@ -254,15 +200,19 @@
   copyBtn.addEventListener('click', function () {
     copyManifest(function () {
       copyBtn.textContent = 'Copied';
-      setTimeout(function () { copyBtn.textContent = 'Copy'; }, 2000);
+      copyBtn.classList.add('done');
+      setTimeout(function () {
+        copyBtn.textContent = 'Copy';
+        copyBtn.classList.remove('done');
+      }, 2000);
     });
   });
   var openStatus = document.getElementById('open-status');
   document.getElementById('open-nuvio').addEventListener('click', function () {
     copyManifest();
     openStatus.hidden = false;
-    openStatus.textContent = 'Trying to open Nuvio… if your browser asks, allow it. ' +
-      'The manifest URL is also copied, so you can paste it under Settings → Addons → Add addon.';
+    openStatus.textContent = 'Trying to open Nuvio. If your browser asks, allow it. ' +
+      'The manifest URL is also copied, so you can paste it under Settings, Addons, Add addon.';
   });
 </script>
 </body>
