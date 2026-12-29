@@ -10,7 +10,8 @@ import { hashToken, safeEqualHex } from "@/lib/token";
 import { headersAad, decryptHeaders } from "@/lib/crypto/headers";
 import type { Repository } from "@/lib/repository/interface";
 import type { LinkRow, ProfileSettings } from "@/lib/types";
-import { filterLinks, linkPassesFilters } from "@/lib/profile-filters";
+import { filterLinks } from "@/lib/profile-filters";
+import { formatStreams } from "@/lib/stream-format";
 import { parseLinkId } from "@/lib/links";
 import { findTmdbMovieMetadata } from "@/lib/tmdb";
 // Original-source only: no external transcoding provider is called.
@@ -194,7 +195,7 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
     if (method !== "GET" && method !== "HEAD") return methodNotAllowed();
 
     if (parts.length === 1 && parts[0] === "manifest.json") {
-      return addonJson(buildManifest(origin));
+      return addonJson(buildManifest(origin, library.settings?.hiddenCatalogs ?? []));
     }
 
     if (parts[0] === "catalog" && parts[1] === "movie") {
@@ -330,7 +331,7 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
           filename: entry.baseName,
           videoSize: entry.uncompressedSize,
         };
-        return addonJson({ streams: rendered.streams });
+        return addonJson({ streams: formatStreams(rendered.streams, library.settings?.streamFormat) });
       }
 
       // DirectStream Playlist exposes each saved link as an ordered series episode.
@@ -380,7 +381,7 @@ export async function handleAddonRequest(input: AddonRequestInput): Promise<Resp
         );
       }
 
-      return addonJson({ streams: renderedStreams });
+      return addonJson({ streams: formatStreams(renderedStreams, library.settings?.streamFormat) });
     }
 
     if (parts[0] === "play" && parts.length === 2) {

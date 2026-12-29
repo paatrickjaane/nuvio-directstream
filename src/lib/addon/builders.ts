@@ -49,7 +49,7 @@ export function logoUrl(origin: string): string {
   return brand(origin, "/brand/logo.png");
 }
 
-export function buildManifest(origin: string) {
+export function buildManifest(origin: string, hiddenCatalogs: string[] = []) {
   return {
     id: APP_ID,
     version: APP_VERSION,
@@ -82,7 +82,7 @@ export function buildManifest(origin: string) {
         extra: [{ name: "skip" }],
         pageSize: PAGE_SIZE,
       },
-    ],
+    ].filter((catalog) => !hiddenCatalogs.includes(catalog.id)),
     behaviorHints: {
       configurable: true,
     },
