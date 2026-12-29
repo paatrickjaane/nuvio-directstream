@@ -10,7 +10,7 @@ Original quality. Honest link status. No rehosting, no conversion.
 [![Public manifest](https://img.shields.io/badge/Public_manifest-copy_%26_paste-c9a45c?style=for-the-badge&labelColor=141210)](https://nuvio-directstream.vercel.app/public/manifest.json)
 [![License MIT](https://img.shields.io/badge/License-MIT-c9a45c?style=for-the-badge&labelColor=141210)](LICENSE)
 
-![DirectStream library inside Nuvio](docs/screenshot-library.png)
+![Nuvio DirectStream](https://capsule-render.vercel.app/api?type=waving&height=220&color=0:141210,50:2b251c,100:c9a45c&text=DirectStream&fontColor=f5efe4&fontSize=64&fontAlignY=38&desc=Your%20direct%20links%2C%20playing%20in%20Nuvio.&descColor=dcbc7d&descSize=20&descAlignY=62)
 
 </div>
 
