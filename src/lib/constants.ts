@@ -1,6 +1,6 @@
 export const APP_NAME = "Nuvio DirectStream";
 export const APP_ID = "io.github.invinsiblesri.nuvio-directstream";
-export const APP_VERSION = "0.1.26";
+export const APP_VERSION = "0.2.0";
 export const APP_DESCRIPTION =
   "Play authorized direct media links from your own library. Direct URLs, honest diagnostics, and an optional compatibility proxy.";
 
@@ -20,6 +20,5 @@ export const MAX_DISPLAY_NAME_LENGTH = 200;
 export const MAX_HEADER_COUNT = 20;
 export const MAX_HEADER_VALUE_LENGTH = 4096;
 export const MAX_HEADER_BYTES = 16 * 1024;
-
 export const INSPECT_BODY_CAP_BYTES = 64 * 1024;
 export const MAX_REDIRECTS = 5;

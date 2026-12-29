@@ -38,11 +38,11 @@ function brand(origin: string, path: string): string {
 }
 
 export function posterUrl(origin: string, linkId: string): string {
-  return brand(origin, "/brand/logo.svg");
+  return brand(origin, "/brand/logo");
 }
 
 export function backgroundUrl(origin: string): string {
-  return brand(origin, "/brand/background.svg");
+  return brand(origin, "/brand/background");
 }
 
 export function logoUrl(origin: string): string {
