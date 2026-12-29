@@ -36,11 +36,6 @@ and tap **Open in Nuvio**, or copy the manifest URL from there.
 On Windows, the **Open in Nuvio** button may do nothing if the browser or
 desktop app does not handle `nuvio://` links. Either:
 
-- Download the [Windows installer helper](https://paatrickjaane.github.io/nuvio-directstream/install-windows.bat)
-  from the install page and double-click it. It copies the manifest URL to
-  your clipboard and tries to open Nuvio. No admin rights are needed and it
-  changes no Windows settings. If SmartScreen warns, choose
-  **More info → Run anyway**, or use the manual steps; or
 - If clicking **Open in Nuvio** does nothing, Windows may not have the
   `nuvio://` link type registered to the app. Download the
   [Windows link fix](https://paatrickjaane.github.io/nuvio-directstream/register-nuvio-protocol.reg),
