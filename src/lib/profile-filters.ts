@@ -12,7 +12,7 @@ const QUALITY_BUCKETS: Record<string, string[]> = {
   "360p": ["360p", "240p"],
 };
 
-function linkText(link: LinkRow): string[] {
+function linkText(link: LinkRow): Array<string | null> {
   return [link.displayName, link.filename, link.originalUrl];
 }
 
