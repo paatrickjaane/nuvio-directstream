@@ -4,6 +4,8 @@ import type {
   LinkRow,
   LibraryRow,
   LibraryStats,
+  ProfileRow,
+  ProfileSettings,
   NewLinkRow,
   RateLimitResult,
   TitleStreamInput,
@@ -21,6 +23,10 @@ export interface Repository {
   createLibrary(tokenHash: string): Promise<LibraryRow>;
   findLibraryByTokenHash(tokenHash: string): Promise<LibraryRow | null>;
   rotateToken(libraryId: string, tokenHash: string): Promise<void>;
+
+  createProfile(libraryId: string, name: string, settings: ProfileSettings): Promise<ProfileRow>;
+  listProfiles(libraryId: string): Promise<ProfileRow[]>;
+  findProfileById(profileId: string): Promise<ProfileRow | null>;
 
   createLink(input: NewLinkRow): Promise<LinkRow>;
   findLinkByUrlHash(libraryId: string, urlHash: string): Promise<LinkRow | null>;

@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { DuplicateLinkError } from "@/lib/errors";
 import type {
   LinkListOptions,
@@ -7,6 +7,8 @@ import type {
   LibraryRow,
   LibraryStats,
   NewLinkRow,
+  ProfileRow,
+  ProfileSettings,
   RateLimitResult,
   TitleStreamInput,
   TitleStreamType,
@@ -50,6 +52,7 @@ export class MemoryRepository implements Repository {
   private libraries = new Map<string, LibraryRow>();
   private links = new Map<string, LinkRow>();
   private titleStreams: StoredTitleStream[] = [];
+  private profiles = new Map<string, ProfileRow>();
   private buckets = new Map<string, RateBucket>();
 
   async ping(): Promise<void> {
@@ -77,6 +80,28 @@ export class MemoryRepository implements Repository {
     const library = this.libraries.get(libraryId);
     if (!library) return;
     this.libraries.set(libraryId, { ...library, tokenHash });
+  }
+
+  async createProfile(libraryId: string, name: string, settings: ProfileSettings): Promise<ProfileRow> {
+    const now = new Date();
+    const row: ProfileRow = {
+      id: `p_${randomBytes(12).toString("base64url")}`,
+      libraryId,
+      name,
+      settings: settings ?? {},
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.profiles.set(row.id, row);
+    return { ...row };
+  }
+
+  async listProfiles(libraryId: string): Promise<ProfileRow[]> {
+    return [...this.profiles.values()].filter((p) => p.libraryId === libraryId);
+  }
+
+  async findProfileById(profileId: string): Promise<ProfileRow | null> {
+    return this.profiles.get(profileId) ?? null;
   }
 
   async createLink(input: NewLinkRow): Promise<LinkRow> {

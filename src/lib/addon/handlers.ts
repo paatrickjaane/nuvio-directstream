@@ -65,6 +65,12 @@ async function authenticate(
   if (!repository) throw new DatabaseNotConfiguredError();
   if (!token || token.length === 0 || token.length > 256) return null;
 
+  if (token.startsWith("p_")) {
+    const profile = await repository.findProfileById(token);
+    if (!profile) return null;
+    return { id: profile.libraryId, tokenHash: "", publicShared: false };
+  }
+
   const digest = hashToken(token);
 
   if (isPublicSharedToken(token)) {

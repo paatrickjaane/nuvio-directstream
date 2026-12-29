@@ -7,6 +7,8 @@ import type {
   LibraryRow,
   LibraryStats,
   NewLinkRow,
+  ProfileRow,
+  ProfileSettings,
   RateLimitResult,
   TitleStreamInput,
   TitleStreamType,
@@ -97,6 +99,26 @@ function mapLibrary(row: {
   };
 }
 
+interface ProfileDbRow {
+  id: string;
+  library_id: string;
+  name: string;
+  settings: ProfileSettings | string | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
+function mapProfile(row: ProfileDbRow): ProfileRow {
+  return {
+    id: row.id,
+    libraryId: row.library_id,
+    name: row.name,
+    settings: typeof row.settings === "string" ? JSON.parse(row.settings) : (row.settings ?? {}),
+    createdAt: new Date(row.created_at),
+    updatedAt: new Date(row.updated_at),
+  };
+}
+
 function isUniqueViolation(error: unknown): boolean {
   return (
     typeof error === "object" &&
@@ -181,6 +203,48 @@ export class PostgresRepository implements Repository {
       "update libraries set token_hash = $2, rotated_at = now() where id = $1",
       [libraryId, tokenHash],
     );
+  }
+
+  private async ensureProfilesTable(): Promise<void> {
+    await this.pool.query(
+      `create table if not exists profiles (
+        id text primary key,
+        library_id uuid not null references libraries(id) on delete cascade,
+        name text not null default 'Main',
+        settings jsonb not null default '{}'::jsonb,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+    );
+  }
+
+  async createProfile(libraryId: string, name: string, settings: ProfileSettings): Promise<ProfileRow> {
+    await this.ensureProfilesTable();
+    const { randomBytes } = await import("node:crypto");
+    const id = `p_${randomBytes(12).toString("base64url")}`;
+    const result = await this.pool.query<ProfileDbRow>(
+      "insert into profiles (id, library_id, name, settings) values ($1, $2, $3, $4::jsonb) returning *",
+      [id, libraryId, name, JSON.stringify(settings ?? {})],
+    );
+    return mapProfile(result.rows[0]);
+  }
+
+  async listProfiles(libraryId: string): Promise<ProfileRow[]> {
+    await this.ensureProfilesTable();
+    const result = await this.pool.query<ProfileDbRow>(
+      "select * from profiles where library_id = $1 order by created_at asc",
+      [libraryId],
+    );
+    return result.rows.map(mapProfile);
+  }
+
+  async findProfileById(profileId: string): Promise<ProfileRow | null> {
+    await this.ensureProfilesTable();
+    const result = await this.pool.query<ProfileDbRow>(
+      "select * from profiles where id = $1 limit 1",
+      [profileId],
+    );
+    return result.rows[0] ? mapProfile(result.rows[0]) : null;
   }
 
   async createLink(input: NewLinkRow): Promise<LinkRow> {

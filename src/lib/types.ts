@@ -32,6 +32,27 @@ export interface LibraryRow {
   createdAt: Date;
 }
 
+export interface ProfileSettings {
+  qualities?: string[];
+  languages?: string[];
+  preferredLanguages?: string[];
+  blockCam?: boolean;
+  seekableOnly?: boolean;
+  minSizeBytes?: number | null;
+  maxSizeBytes?: number | null;
+  hiddenCatalogs?: string[];
+  streamFormat?: string;
+}
+
+export interface ProfileRow {
+  id: string;
+  libraryId: string;
+  name: string;
+  settings: ProfileSettings;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface LinkRow {
   id: string;
   libraryId: string;
