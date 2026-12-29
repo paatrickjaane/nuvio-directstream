@@ -9,6 +9,7 @@ import type {
   NewLinkRow,
   ProfileRow,
   ProfileSettings,
+  AccountRow,
   RateLimitResult,
   TitleStreamInput,
   TitleStreamType,
@@ -53,6 +54,8 @@ export class MemoryRepository implements Repository {
   private links = new Map<string, LinkRow>();
   private titleStreams: StoredTitleStream[] = [];
   private profiles = new Map<string, ProfileRow>();
+  private accounts = new Map<string, AccountRow>();
+  private accountLibraries = new Map<string, string[]>();
   private buckets = new Map<string, RateBucket>();
 
   async ping(): Promise<void> {
@@ -102,6 +105,29 @@ export class MemoryRepository implements Repository {
 
   async findProfileById(profileId: string): Promise<ProfileRow | null> {
     return this.profiles.get(profileId) ?? null;
+  }
+
+  async createAccount(email: string, passwordHash: string): Promise<AccountRow> {
+    const row: AccountRow = { id: randomUUID(), email, passwordHash, createdAt: new Date() };
+    this.accounts.set(row.id, row);
+    return { ...row };
+  }
+
+  async findAccountByEmail(email: string): Promise<AccountRow | null> {
+    for (const account of this.accounts.values()) {
+      if (account.email === email) return { ...account };
+    }
+    return null;
+  }
+
+  async claimLibrary(accountId: string, libraryId: string): Promise<void> {
+    const list = this.accountLibraries.get(accountId) ?? [];
+    if (!list.includes(libraryId)) list.push(libraryId);
+    this.accountLibraries.set(accountId, list);
+  }
+
+  async listAccountLibraryIds(accountId: string): Promise<string[]> {
+    return [...(this.accountLibraries.get(accountId) ?? [])];
   }
 
   async createLink(input: NewLinkRow): Promise<LinkRow> {

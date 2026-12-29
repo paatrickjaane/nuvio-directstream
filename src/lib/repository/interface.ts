@@ -6,6 +6,7 @@ import type {
   LibraryStats,
   ProfileRow,
   ProfileSettings,
+  AccountRow,
   NewLinkRow,
   RateLimitResult,
   TitleStreamInput,
@@ -27,6 +28,11 @@ export interface Repository {
   createProfile(libraryId: string, name: string, settings: ProfileSettings): Promise<ProfileRow>;
   listProfiles(libraryId: string): Promise<ProfileRow[]>;
   findProfileById(profileId: string): Promise<ProfileRow | null>;
+
+  createAccount(email: string, passwordHash: string): Promise<AccountRow>;
+  findAccountByEmail(email: string): Promise<AccountRow | null>;
+  claimLibrary(accountId: string, libraryId: string): Promise<void>;
+  listAccountLibraryIds(accountId: string): Promise<string[]>;
 
   createLink(input: NewLinkRow): Promise<LinkRow>;
   findLinkByUrlHash(libraryId: string, urlHash: string): Promise<LinkRow | null>;

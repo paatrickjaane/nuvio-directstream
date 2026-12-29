@@ -207,3 +207,10 @@ export interface UpdateLinkInput {
   proxyEnabled?: boolean;
   exposeHeaders?: boolean;
 }
+
+export interface AccountRow {
+  id: string;
+  email: string;
+  passwordHash: string;
+  createdAt: Date;
+}

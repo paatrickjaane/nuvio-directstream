@@ -9,6 +9,7 @@ import type {
   NewLinkRow,
   ProfileRow,
   ProfileSettings,
+  AccountRow,
   RateLimitResult,
   TitleStreamInput,
   TitleStreamType,
@@ -245,6 +246,62 @@ export class PostgresRepository implements Repository {
       [profileId],
     );
     return result.rows[0] ? mapProfile(result.rows[0]) : null;
+  }
+
+  private async ensureAccountsTables(): Promise<void> {
+    await this.pool.query(
+      `create table if not exists accounts (
+        id uuid primary key default gen_random_uuid(),
+        email text not null unique,
+        password_hash text not null,
+        created_at timestamptz not null default now()
+      )`,
+    );
+    await this.pool.query(
+      `create table if not exists account_libraries (
+        account_id uuid not null references accounts(id) on delete cascade,
+        library_id uuid not null references libraries(id) on delete cascade,
+        claimed_at timestamptz not null default now(),
+        primary key (account_id, library_id)
+      )`,
+    );
+  }
+
+  async createAccount(email: string, passwordHash: string): Promise<AccountRow> {
+    await this.ensureAccountsTables();
+    const result = await this.pool.query<{ id: string; email: string; password_hash: string; created_at: Date }>(
+      "insert into accounts (email, password_hash) values ($1, $2) returning *",
+      [email, passwordHash],
+    );
+    const row = result.rows[0];
+    return { id: row.id, email: row.email, passwordHash: row.password_hash, createdAt: new Date(row.created_at) };
+  }
+
+  async findAccountByEmail(email: string): Promise<AccountRow | null> {
+    await this.ensureAccountsTables();
+    const result = await this.pool.query<{ id: string; email: string; password_hash: string; created_at: Date }>(
+      "select * from accounts where email = $1 limit 1",
+      [email],
+    );
+    const row = result.rows[0];
+    return row ? { id: row.id, email: row.email, passwordHash: row.password_hash, createdAt: new Date(row.created_at) } : null;
+  }
+
+  async claimLibrary(accountId: string, libraryId: string): Promise<void> {
+    await this.ensureAccountsTables();
+    await this.pool.query(
+      "insert into account_libraries (account_id, library_id) values ($1, $2) on conflict do nothing",
+      [accountId, libraryId],
+    );
+  }
+
+  async listAccountLibraryIds(accountId: string): Promise<string[]> {
+    await this.ensureAccountsTables();
+    const result = await this.pool.query<{ library_id: string }>(
+      "select library_id from account_libraries where account_id = $1 order by claimed_at asc",
+      [accountId],
+    );
+    return result.rows.map((row) => row.library_id);
   }
 
   async createLink(input: NewLinkRow): Promise<LinkRow> {
