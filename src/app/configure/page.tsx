@@ -175,6 +175,25 @@ export default function ConfigurePage() {
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+        <section aria-label="DirectStream hub" className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Profiles", "Your library, isolated settings", "Live"],
+            ["Install addon", "One manifest URL for Nuvio", "Live"],
+            ["Sources", "Your direct links, on or off", "Phase 3"],
+            ["Quality", "4K to 360p, language filters", "Phase 3"],
+          ].map(([title, detail, badge]) => (
+            <div key={title} className="glass-soft rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-sm font-semibold text-mist-100">{title}</h2>
+                <span className="rounded-full border border-amber-300/25 bg-amber-300/10 px-2 py-0.5 text-[10px] font-semibold text-amber-100">
+                  {badge}
+                </span>
+              </div>
+              <p className="mt-2 text-xs leading-5 text-mist-500">{detail}</p>
+            </div>
+          ))}
+        </section>
+
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)] lg:gap-12">
           <div className="animate-fade-up min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-electric-300">
