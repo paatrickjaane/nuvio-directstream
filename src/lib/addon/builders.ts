@@ -38,15 +38,15 @@ function brand(origin: string, path: string): string {
 }
 
 export function posterUrl(origin: string, linkId: string): string {
-  return brand(origin, `/brand/posters/poster-${posterIndexForId(linkId)}.jpg`);
+  return brand(origin, "/brand/logo.svg");
 }
 
 export function backgroundUrl(origin: string): string {
-  return brand(origin, "/brand/background.jpg");
+  return brand(origin, "/brand/background.svg");
 }
 
 export function logoUrl(origin: string): string {
-  return brand(origin, "/brand/logo.svg");
+  return brand(origin, "/brand/logo.png");
 }
 
 export function buildManifest(origin: string, hiddenCatalogs: string[] = []) {

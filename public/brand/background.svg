@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#141210"/>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#2b251c"/>
+      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <text x="470" y="470" font-family="Georgia, 'Times New Roman', serif" font-size="360" fill="#c9a45c">D</text>
+  <path d="M700 250 L830 360 L700 470 Z" fill="none" stroke="#dcbc7d" stroke-width="12" stroke-linejoin="round"/>
+  <text x="640" y="590" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#f5efe4">DirectStream</text>
+</svg>
